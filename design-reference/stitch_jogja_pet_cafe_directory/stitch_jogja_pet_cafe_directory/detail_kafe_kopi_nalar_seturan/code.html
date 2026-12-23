@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kopi Nalar Seturan — JogjaPaws</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#4D2600',
+        'background': '#F8FAF6',
+        'on-background': '#191C1A',
+        'surface': '#F8FAF6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F0',
+        'surface-container': '#ECEEEB',
+        'surface-container-high': '#E7E9E5',
+        'on-surface': '#191C1A',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#BFC9C1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Sora"', 'sans-serif'],
+        'label': ['"Sora"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '180ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Navbar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../home-directory/HomeDirektori.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-DEFAULT">
+          <span class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">pets</span>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface leading-tight">JogjaPaws</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Direktori Kafe Yogyakarta</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-variant text-primary font-mono text-mono-sm tabular-nums border border-outline-variant shrink-0">
+            <span class="inline-block w-[8px] h-[8px] rounded-full bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="mono-sm">30 Kafe</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Detail Content -->
+    <main class="flex-1 w-full max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Contextual Back Link -->
+      <div>
+        <a href="../home-directory/HomeDirektori.html" data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Kembali ke Daftar</span>
+        </a>
+      </div>
+
+      <!-- Detail Layout Grid -->
+      <article class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Photo + Description -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-surface-container-low border border-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCyZVX01RXR_Y832S_e8ui0kja2uKQiqof8n4kT2s2DZmUvUse4HROsm1Zt7uUyZjZxSxJmGlPeeay9rajPQWerNMGUQl3lgyiVOb4E8Zm4iLrOkw6K6d52gQgENzqKHZEjSWb969D9BYXaDwK5nrjoryBzSKtjJZCeBlTPpIuUbG4_M4LC6ZHXmDwNHzrx6HCO_br1Y2fmszbYy81FD8OwcLvUOMh4OwrWe4NRLOYJD2qBB37EYWbYIQ" alt="Foto area taman outdoor Kopi Nalar Seturan di Depok, Sleman" class="w-full h-full object-cover">
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-component-id="badge-category" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-primary font-label text-label-md border border-outline-variant">
+                <span data-design-text-token="label-md">Outdoor</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                <span data-design-text-token="label-md">Depok, Sleman</span>
+              </span>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Kopi Nalar Seturan
+            </h1>
+
+            <div class="flex flex-col gap-gutter-md max-w-prose">
+              <p data-design-text-token="body-lg" class="font-body text-body-md md:text-body-lg text-on-surface text-pretty">
+                Kopi Nalar Seturan menghadirkan halaman belakang berumput hijau yang teduh di bawah pohon mangga dan ketapang. Pengunjung bebas mengajak anjing maupun kucing duduk santai di area taman terbuka tanpa biaya tambahan, lengkap dengan mangkuk air minum bersih yang selalu tersedia di sudut teras.
+              </p>
+              <p data-design-text-token="body-lg" class="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty">
+                Jarak antar meja kayu cukup lega sehingga hewan peliharaan tetap tenang dan tidak saling berdesakan saat akhir pekan. Menu andalannya meliputi es kopi susu gula aren, manual brew biji Merapi, serta camilan ringan seperti pisang goreng madu dan roti bakar.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Complete Metadata Card & Google Maps CTA -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-surface-container-lowest border border-outline-variant">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Informasi Kafe
+            </h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">
+              ID #01
+            </span>
+          </div>
+
+          <dl class="flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">schedule</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Jam Buka</dt>
+                <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">08:00 - 22:00 WIB</dd>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">map</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Area / Kecamatan</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Depok, Sleman</dd>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">home_pin</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Alamat Lengkap</dt>
+                <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                  Jl. Seturan Raya No. 48, Caturtunggal, Kec. Depok, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55281
+                </dd>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">call</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Nomor Telepon</dt>
+                <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">+62 812-2745-8910</dd>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">calendar_today</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Ditambahkan</dt>
+                <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">14 Des 2026</dd>
+              </div>
+            </div>
+          </dl>
+
+          <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+            <a href="https://maps.google.com/?q=Seturan+Depok+Sleman+Yogyakarta" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-12 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
+              <span data-design-text-token="label-lg">Buka di Google Maps</span>
+            </a>
+          </div>
+        </aside>
+
+      </article>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest mt-auto">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-variant">
+        <p data-design-text-token="body-md" class="font-body text-body-md">
+          JogjaPaws — Direktori Kafe Pet-Friendly Yogyakarta
+        </p>
+        <p data-design-text-token="label-md" class="font-label text-label-md">
+          Data tersimpan lokal di SQLite
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

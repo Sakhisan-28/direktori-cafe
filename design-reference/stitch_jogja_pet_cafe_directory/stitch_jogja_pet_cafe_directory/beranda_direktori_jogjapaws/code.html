@@ -1,0 +1,483 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JogjaPaws — Direktori Kafe Pet-Friendly di Yogyakarta</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#4D2600',
+        'background': '#F8FAF6',
+        'on-background': '#191C1A',
+        'surface': '#F8FAF6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F0',
+        'surface-container': '#ECEEEB',
+        'surface-container-high': '#E7E9E5',
+        'on-surface': '#191C1A',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#BFC9C1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Sora"', 'sans-serif'],
+        'label': ['"Sora"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '180ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Top Navbar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="HomeDirektori.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-DEFAULT">
+          <span class="inline-flex items-center justify-center w-[40px] h-[40px] rounded-md bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">pets</span>
+          </span>
+          <span class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface leading-tight">JogjaPaws</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Direktori Kafe Yogyakarta</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-variant text-primary font-mono text-mono-sm tabular-nums border border-outline-variant shrink-0">
+            <span class="inline-block w-[8px] h-[8px] rounded-full bg-primary" aria-hidden="true"></span>
+            <span id="nav-total-count" data-design-text-token="mono-sm">30 Kafe</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
+
+      <!-- Page Intro & Search/Filter Bar -->
+      <section aria-labelledby="hero-title" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <h1 id="hero-title" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Temukan Kafe Ramah Anabul di Yogyakarta
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty">
+            Daftar kafe pilihan di Jogja yang nyaman untuk membawa hewan peliharaan. Cari nama kafe atau pilih suasana yang kamu inginkan.
+          </p>
+        </div>
+
+        <!-- Search & Category Filter Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end p-gutter-md md:p-gutter-lg rounded-lg bg-surface-container-low border border-outline-variant">
+          <div class="md:col-span-7 flex flex-col gap-gutter-xs">
+            <label for="search-input-01" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+              Cari Berdasarkan Nama Kafe
+            </label>
+            <!-- COMPONENT: searchbar-standard -->
+            <form id="search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true">search</span>
+              <input id="search-input-01" type="search" aria-label="Cari nama kafe" placeholder="Ketik nama kafe (mis. Kopi Nalar, Paw &amp; Pour)..." class="w-full min-h-12 pl-[44px] pr-[48px] py-gutter-sm rounded-md bg-surface-container-lowest text-on-surface font-body text-body-md border border-outline-variant placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              <button type="submit" aria-label="Cari kafe" class="absolute right-gutter-xs inline-flex items-center justify-center w-[36px] h-[36px] rounded-DEFAULT bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="md:col-span-5">
+            <!-- COMPONENT: select-native -->
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Filter Kategori</span>
+              <select id="category-filter" class="w-full min-h-12 px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest text-on-surface font-body text-body-md border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+                <option value="all" selected data-design-text-token="body-md">Semua Kategori</option>
+                <option value="Outdoor" data-design-text-token="body-md">Outdoor</option>
+                <option value="Co-Working" data-design-text-token="body-md">Co-Working</option>
+                <option value="24 Jam" data-design-text-token="body-md">24 Jam</option>
+                <option value="Instagramable" data-design-text-token="body-md">Instagramable</option>
+                <option value="Tenang" data-design-text-token="body-md">Tenang</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Listing Status Bar -->
+      <section aria-label="Daftar kafe" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <p id="result-summary" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Menampilkan <span class="font-semibold text-on-surface tabular-nums">6</span> contoh dari 30 kafe terkurasi
+          </p>
+          <button id="clear-filter-btn" type="button" hidden class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface font-label text-label-md border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+            <span data-design-text-token="label-md">Reset Filter</span>
+          </button>
+        </div>
+
+        <!-- Cafe Card Grid -->
+        <div id="cafe-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Card 1: Outdoor -->
+          <a href="../kafe-detail/DetailKafe.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-name="kopi nalar seturan" data-category="Outdoor" class="cafe-card group flex flex-col h-full rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCyZVX01RXR_Y832S_e8ui0kja2uKQiqof8n4kT2s2DZmUvUse4HROsm1Zt7uUyZjZxSxJmGlPeeay9rajPQWerNMGUQl3lgyiVOb4E8Zm4iLrOkw6K6d52gQgENzqKHZEjSWb969D9BYXaDwK5nrjoryBzSKtjJZCeBlTPpIuUbG4_M4LC6ZHXmDwNHzrx6HCO_br1Y2fmszbYy81FD8OwcLvUOMh4OwrWe4NRLOYJD2qBB37EYWbYIQ" alt="Halaman taman rindang Kopi Nalar Seturan dengan anjing golden retriever" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-[1.02]">
+              <span data-component-id="badge-category" data-component-type="badge" data-component-variant="status" class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-primary font-label text-label-md border border-outline-variant">
+                <span data-design-text-token="label-md">Outdoor</span>
+              </span>
+            </div>
+            <div class="flex flex-col flex-1 justify-between p-gutter-lg gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                  Kopi Nalar Seturan
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-clamp-2 text-pretty">
+                  Halaman rumput luas di bawah pohon rindang dengan mangkuk air gratis untuk anjing dan kucing.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant/60 text-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="label-md">Depok, Sleman</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="mono-sm">08:00 - 22:00</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 2: Co-Working -->
+          <a href="../kafe-detail/DetailKafe.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-name="paw &amp; pour prawirotaman" data-category="Co-Working" class="cafe-card group flex flex-col h-full rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCb9dECe7TwuKGsrkOC-cYjtvlgHb2TbHyDtcldmqUrZ4iTuQlQv1ksJnbiXuQ0X7IQm9M9BT5oiK7cURWhyPmCHOUyqp00kgEVaplRobMo-mLgnTfvt2Lg5MhaUde3EmujaPf1PYvpLIS4BLdV8bq935LdNEhaP0AQZ25El8IfoxW86KZne1B2c21PPzSaWlal8wp3-RlFt5fnKSUkDOutkRHGGaW2uY-zthvZX0ZDk4CmMkcG8s92" alt="Meja kerja kayu di Paw &amp; Pour Prawirotaman dengan kucing duduk di bangku" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-[1.02]">
+              <span data-component-id="badge-category" data-component-type="badge" data-component-variant="status" class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-primary font-label text-label-md border border-outline-variant">
+                <span data-design-text-token="label-md">Co-Working</span>
+              </span>
+            </div>
+            <div class="flex flex-col flex-1 justify-between p-gutter-lg gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                  Paw &amp; Pour Prawirotaman
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-clamp-2 text-pretty">
+                  Wi-Fi kencang, colokan di tiap meja, dan area semi-outdoor agar anabul tetap nyaman menemani kerja.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant/60 text-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="label-md">Mergangsan</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="mono-sm">07:30 - 23:00</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 3: 24 Jam -->
+          <a href="../kafe-detail/DetailKafe.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-name="teras merapi 24" data-category="24 Jam" class="cafe-card group flex flex-col h-full rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDaXbX7cCkC9haHmiAu3JbNCY-4Cx7z4JrYDNafSorwSDl8kOXYNAcS8PZVrlj-NxrUK21eB8VIAOkVj4Qdmr0C1jjS_OjRjXrfMFvrYq34oG8pyvN4EpnpR018MbTzA4vXRNrfNiEXQl8UbGUNkvv1-zSm5VQkscl9ob_w8w_CXgMOJmr8X_Yyak8lZZ5EEUXnXUNpmVJn78GZ-dhNfTaC7w2wjbnYdINxbKde_ldeHFhhOtJsPKjsJT6DBw" alt="Suasana malam Teras Merapi 24 dengan lampu gantung hangat dan anjing corgi" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-[1.02]">
+              <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="warning" class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md border border-outline-variant/40">
+                <span data-design-text-token="label-md">24 Jam</span>
+              </span>
+            </div>
+            <div class="flex flex-col flex-1 justify-between p-gutter-lg gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                  Teras Merapi 24
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-clamp-2 text-pretty">
+                  Buka sepanjang hari dengan teras terbuka berangin sejuk untuk jalan malam santai bersama anjing.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant/60 text-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="label-md">Ngaglik, Sleman</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="mono-sm">24 Jam</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 4: Instagramable -->
+          <a href="../kafe-detail/DetailKafe.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-name="ruang senja kotabaru" data-category="Instagramable" class="cafe-card group flex flex-col h-full rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCa4OEtJ7ivb5KPIYTwne4meX7g6nMdQIy33OME08MtcJKmjBWVed6uCefjNyEEjxR2F63InNcFIOPNocBZ7CHINz5onwjA9Wtpzc8WgCHii3OfbUlwIAYCV2PrzTy8FxKlvqVYJ7I3G7nlcFOIjtRFiYc37AHHegqZoB9CLf7nQsJaZv6Q0hL4P16CCYBjL3m6-D4N3jvpODmPLclmjrhJT-759IQ-BjeAbbULxT2TYTk3VT9UyUhcFldb" alt="Sudut arsitektur terakota Ruang Senja Kotabaru dengan anjing shiba inu" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-[1.02]">
+              <span data-component-id="badge-category" data-component-type="badge" data-component-variant="status" class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-primary font-label text-label-md border border-outline-variant">
+                <span data-design-text-token="label-md">Instagramable</span>
+              </span>
+            </div>
+            <div class="flex flex-col flex-1 justify-between p-gutter-lg gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                  Ruang Senja Kotabaru
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-clamp-2 text-pretty">
+                  Halaman dalam bernuansa terakota dan rotan yang estetik untuk foto sore bersama peliharaan.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant/60 text-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="label-md">Gondokusuman</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="mono-sm">09:00 - 21:00</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 5: Tenang -->
+          <a href="../kafe-detail/DetailKafe.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-name="halaman teduh mlati" data-category="Tenang" class="cafe-card group flex flex-col h-full rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBNsp5P9prggmU8gYzSG2gWl4P684Mp1AHCHytNS7ybZKfTAqicpaejPXymSOgDd95m4Y6VGHg38Q_VOIkbf_huGMMHxxCWR3J9Cn6z3kXqRoviUrIa0Gh2GUPfiWu1giOL65DZI7e6mLSvBeoE9vT8Mp1653_zqeI_MC-QqQI9sKL4lKXtQhpSomseMCZn2iepxg2qEskbgqEGl91k512af5HT6v2DfN9z_b6Pl5M9PkPpZPaPEtzvfAP-ILQ" alt="Sudut baca tenang di Halaman Teduh Mlati dengan kucing tidur di jendela" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-[1.02]">
+              <span data-component-id="badge-category" data-component-type="badge" data-component-variant="status" class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-primary font-label text-label-md border border-outline-variant">
+                <span data-design-text-token="label-md">Tenang</span>
+              </span>
+            </div>
+            <div class="flex flex-col flex-1 justify-between p-gutter-lg gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                  Halaman Teduh Mlati
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-clamp-2 text-pretty">
+                  Dikelilingi rumpun bambu tanpa musik keras, cocok untuk membaca buku ditemani kucing kesayangan.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant/60 text-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="label-md">Mlati, Sleman</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="mono-sm">08:00 - 20:00</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Card 6: Outdoor -->
+          <a href="../kafe-detail/DetailKafe.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-name="loka kopi mantrijeron" data-category="Outdoor" class="cafe-card group flex flex-col h-full rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden transition-transform duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8jPOokza_YqpljUUcxbbJgmwSeuqcvogUqer_GLztQmXPV6MF5ZYBkcv7o8pNELxHnDBs0Du20-_1zKiaGttuZEukZfSDFts6yPBUp1SFHV-QoOasGp_G52CZylUaVC-m34DdzYg-WDfc1HA3vB_KDUCM0d1Ch3VEB_8RxitQ1p_RUfpZW5m02ZZMPWvAKVyy6kIMQ0cz0u619yovn-vsmoq-JV6WL10uUusLns07QnDGqFheL6EHww" alt="Taman belakang luas Loka Kopi Mantrijeron dengan anjing beagle" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-[1.02]">
+              <span data-component-id="badge-category" data-component-type="badge" data-component-variant="status" class="absolute top-gutter-md left-gutter-md inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-primary font-label text-label-md border border-outline-variant">
+                <span data-design-text-token="label-md">Outdoor</span>
+              </span>
+            </div>
+            <div class="flex flex-col flex-1 justify-between p-gutter-lg gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                  Loka Kopi Mantrijeron
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant line-clamp-2 text-pretty">
+                  Pergola teduh dan halaman berpagar aman di selatan kota untuk sarapan pagi bareng anabul.
+                </p>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant/60 text-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="label-md">Mantrijeron</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm tabular-nums">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="mono-sm">07:00 - 21:00</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- Empty State (hidden by default) -->
+        <div id="empty-state" hidden class="flex flex-col items-center justify-center text-center p-gutter-xl rounded-lg bg-surface-container-low border border-outline-variant gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-[56px] h-[56px] rounded-full bg-surface-variant text-primary">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">search_off</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs max-w-md">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Kafe tidak ditemukan
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Coba kata kunci lain atau pilih kategori yang berbeda untuk melihat daftar kafe di Yogyakarta.
+            </p>
+          </div>
+          <button id="empty-reset-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+            <span data-design-text-token="label-lg">Reset Filter</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest mt-auto">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-variant">
+        <p data-design-text-token="body-md" class="font-body text-body-md">
+          JogjaPaws — Direktori Kafe Pet-Friendly Yogyakarta
+        </p>
+        <p data-design-text-token="label-md" class="font-label text-label-md">
+          Data tersimpan lokal di SQLite
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('search-input-01');
+      var searchForm = document.getElementById('search-form');
+      var categorySelect = document.getElementById('category-filter');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.cafe-card'));
+      var resultSummary = document.getElementById('result-summary');
+      var clearBtn = document.getElementById('clear-filter-btn');
+      var emptyResetBtn = document.getElementById('empty-reset-btn');
+      var emptyState = document.getElementById('empty-state');
+      var cafeGrid = document.getElementById('cafe-grid');
+
+      function applyFilter() {
+        var query = (searchInput.value || '').trim().toLowerCase();
+        var cat = categorySelect.value;
+        var visibleCount = 0;
+
+        cards.forEach(function (card) {
+          var name = (card.getAttribute('data-name') || '').toLowerCase();
+          var cardCat = card.getAttribute('data-category') || '';
+          var matchName = !query || name.indexOf(query) !== -1;
+          var matchCat = cat === 'all' || cardCat === cat;
+
+          if (matchName && matchCat) {
+            card.hidden = false;
+            visibleCount++;
+          } else {
+            card.hidden = true;
+          }
+        });
+
+        var isFiltered = query.length > 0 || cat !== 'all';
+        clearBtn.hidden = !isFiltered;
+
+        if (visibleCount === 0) {
+          cafeGrid.hidden = true;
+          emptyState.hidden = false;
+          resultSummary.innerHTML = 'Menampilkan <span class="font-semibold text-on-surface tabular-nums">0</span> kafe';
+        } else {
+          cafeGrid.hidden = false;
+          emptyState.hidden = true;
+          resultSummary.innerHTML = isFiltered
+            ? 'Ditemukan <span class="font-semibold text-on-surface tabular-nums">' + visibleCount + '</span> kafe sesuai filter'
+            : 'Menampilkan <span class="font-semibold text-on-surface tabular-nums">' + visibleCount + '</span> contoh dari 30 kafe terkurasi';
+        }
+      }
+
+      function resetAll() {
+        searchInput.value = '';
+        categorySelect.value = 'all';
+        applyFilter();
+      }
+
+      searchForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        applyFilter();
+      });
+      searchInput.addEventListener('input', applyFilter);
+      categorySelect.addEventListener('change', applyFilter);
+      clearBtn.addEventListener('click', resetAll);
+      emptyResetBtn.addEventListener('click', resetAll);
+    })();
+  </script>
+
+
+</body></html>

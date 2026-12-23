@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views';
+
+@theme {
+    /* Typography — JogjaPaws */
+    --font-sans: 'Sora', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
+
+    /* Colors — Botanical Minimalism */
+    --color-primary: #0f5238;
+    --color-on-primary: #ffffff;
+    --color-primary-container: #2d6a4f;
+    --color-on-primary-container: #ffffff;
+    --color-secondary: #904d00;
+    --color-on-secondary: #ffffff;
+    --color-secondary-container: #ffede3;
+    --color-on-secondary-container: #4d2600;
+    --color-background: #f8faf6;
+    --color-on-background: #191c1a;
+    --color-surface: #f8faf6;
+    --color-on-surface: #191c1a;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #f2f4f0;
+    --color-surface-container: #eceeeb;
+    --color-surface-container-high: #e7e9e5;
+    --color-on-surface-variant: #404943;
+    --color-surface-variant: #dbe5dd;
+    --color-outline: #707973;
+    --color-outline-variant: #bfc9c1;
+    --color-error: #ba1a1a;
+    --color-on-error: #ffffff;
+
+    /* Soft Organic shapes */
+    --radius-sm: 4px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+}
+
+body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    -webkit-font-smoothing: antialiased;
+}

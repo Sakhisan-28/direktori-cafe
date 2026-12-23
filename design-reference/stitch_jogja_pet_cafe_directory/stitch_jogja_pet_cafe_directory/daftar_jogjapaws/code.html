@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar — JogjaPaws</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#4D2600',
+        'background': '#F8FAF6',
+        'on-background': '#191C1A',
+        'surface': '#F8FAF6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F0',
+        'surface-container': '#ECEEEB',
+        'surface-container-high': '#E7E9E5',
+        'on-surface': '#191C1A',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#BFC9C1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Sora"', 'sans-serif'],
+        'label': ['"Sora"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '180ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between px-gutter-md md:px-page-margin py-gutter-lg md:py-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Back Link -->
+    <div class="w-full max-w-[1200px] mx-auto">
+      <a href="../home-directory/HomeDirektori.html" data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Kembali ke Daftar</span>
+      </a>
+    </div>
+
+    <!-- Centered Register Card -->
+    <main class="flex-1 flex items-center justify-center py-gutter-xl">
+      <section aria-labelledby="register-heading" class="w-full max-w-md rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Brand Header -->
+        <div class="flex flex-col items-center text-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">pets</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 id="register-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">
+              Buat Akun JogjaPaws
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Daftar untuk menyimpan kafe pet-friendly favoritmu di Yogyakarta.
+            </p>
+          </div>
+        </div>
+
+        <!-- Register Form -->
+        <form id="register-form" class="flex flex-col gap-gutter-md" novalidate>
+          <!-- Full Name Field -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="register-name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+              Nama Lengkap
+            </label>
+            <input id="register-name" name="name" type="text" autocomplete="name" required placeholder="Contoh: Raka Pratama" class="w-full min-h-12 px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest text-on-surface font-body text-body-md border border-outline-variant placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+          </div>
+
+          <!-- Email Field -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="register-email" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+              Email
+            </label>
+            <input id="register-email" name="email" type="email" autocomplete="email" required placeholder="nama@email.com" class="w-full min-h-12 px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest text-on-surface font-body text-body-md border border-outline-variant placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+          </div>
+
+          <!-- Password Field with Reveal -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="register-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+              Kata Sandi
+            </label>
+            <div class="relative flex items-center">
+              <input id="register-password" name="password" type="password" autocomplete="new-password" required placeholder="Minimal 8 karakter" class="w-full min-h-12 pl-gutter-md pr-12 py-gutter-sm rounded-md bg-surface-container-lowest text-on-surface font-body text-body-md border border-outline-variant placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              <button id="toggle-password-btn" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false" class="absolute right-gutter-xs inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Confirm Password Field with Reveal -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="register-password-confirm" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+              Konfirmasi Kata Sandi
+            </label>
+            <div class="relative flex items-center">
+              <input id="register-password-confirm" name="password_confirm" type="password" autocomplete="new-password" required placeholder="Ulangi kata sandi" class="w-full min-h-12 pl-gutter-md pr-12 py-gutter-sm rounded-md bg-surface-container-lowest text-on-surface font-body text-body-md border border-outline-variant placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              <button id="toggle-confirm-btn" type="button" aria-label="Tampilkan konfirmasi kata sandi" aria-pressed="false" class="absolute right-gutter-xs inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span id="toggle-confirm-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Register Button -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-12 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:opacity-90 mt-gutter-xs">
+            <span data-design-text-token="label-lg">Buat Akun</span>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex-1 h-px bg-outline-variant"></div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+            Atau daftar dengan
+          </span>
+          <div class="flex-1 h-px bg-outline-variant"></div>
+        </div>
+
+        <!-- Social Sign-Up Alternative -->
+        <button data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-12 rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">account_circle</span>
+          <span data-design-text-token="label-lg">Daftar dengan Google</span>
+        </button>
+
+        <!-- Sign-In Link -->
+        <p data-design-text-token="body-md" class="font-body text-body-md text-center text-on-surface-variant">
+          Sudah punya akun?
+          <a href="../login/Login.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm">
+            Masuk sekarang
+          </a>
+        </p>
+      </section>
+    </main>
+
+    <!-- Subtle Bottom Caption -->
+    <footer class="w-full max-w-[1200px] mx-auto text-center">
+      <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">
+        JogjaPaws — Direktori Kafe Pet-Friendly Yogyakarta
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      function bindReveal(inputId, btnId, iconId, showLabel, hideLabel) {
+        var input = document.getElementById(inputId);
+        var btn = document.getElementById(btnId);
+        var icon = document.getElementById(iconId);
+        btn.addEventListener('click', function () {
+          var isHidden = input.type === 'password';
+          input.type = isHidden ? 'text' : 'password';
+          icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+          btn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+          btn.setAttribute('aria-label', isHidden ? hideLabel : showLabel);
+        });
+      }
+
+      bindReveal('register-password', 'toggle-password-btn', 'toggle-password-icon', 'Tampilkan kata sandi', 'Sembunyikan kata sandi');
+      bindReveal('register-password-confirm', 'toggle-confirm-btn', 'toggle-confirm-icon', 'Tampilkan konfirmasi kata sandi', 'Sembunyikan konfirmasi kata sandi');
+
+      document.getElementById('register-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        window.location.href = '../home-directory/HomeDirektori.html';
+      });
+    })();
+  </script>
+
+
+</body></html>

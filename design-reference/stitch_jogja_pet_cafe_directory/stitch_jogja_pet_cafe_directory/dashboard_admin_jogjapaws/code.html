@@ -1,0 +1,427 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — JogjaPaws</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#4D2600',
+        'background': '#F8FAF6',
+        'on-background': '#191C1A',
+        'surface': '#F8FAF6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F0',
+        'surface-container': '#ECEEEB',
+        'surface-container-high': '#E7E9E5',
+        'on-surface': '#191C1A',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#BFC9C1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Sora"', 'sans-serif'],
+        'label': ['"Sora"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '180ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Top Navbar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm sm:gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../home-directory/HomeDirektori.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-DEFAULT">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">pets</span>
+            </span>
+            <span class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface leading-tight">JogjaPaws</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Dashboard Admin</span>
+            </span>
+          </a>
+
+          <nav aria-label="Menu admin" class="hidden md:flex items-center gap-gutter-xs">
+            <a href="AdminDashboard.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-10 rounded-md bg-surface-variant text-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md">Dashboard</span>
+            </a>
+            <a href="../admin/AdminPanel.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-10 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_rows</span>
+              <span data-design-text-token="label-md">Kelola Kafe</span>
+            </a>
+          </nav>
+        </div>
+
+        <nav aria-label="Aksi admin" class="flex items-center gap-gutter-sm shrink-0">
+          <a href="../home-directory/HomeDirektori.html" data-component-id="button-secondary-with-icon" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-10 rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+            <span data-design-text-token="label-md">Lihat Situs</span>
+          </a>
+          <a href="../login/Login.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-10 rounded-md bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md">Keluar</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 w-full max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header + Primary Action -->
+      <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+            Ringkasan Direktori Kafe
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Pantau sebaran kategori, area kecamatan, dan pembaruan data kafe pet-friendly di Yogyakarta.
+          </p>
+        </div>
+        <a href="../admin/AdminPanel.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-12 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
+          <span data-design-text-token="label-lg">Kelola Daftar Kafe</span>
+        </a>
+      </section>
+
+      <!-- KPI Cards Grid -->
+      <section aria-label="Statistik utama" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <article class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Kafe</span>
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-variant text-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            </span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">30</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">+4 baru</span>
+          </div>
+        </article>
+
+        <article class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Kategori Terbanyak</span>
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-variant text-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">park</span>
+            </span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Outdoor</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">10 kafe</span>
+          </div>
+        </article>
+
+        <article class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Area Terpadat</span>
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-variant text-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span>
+            </span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Depok</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">9 kafe</span>
+          </div>
+        </article>
+
+        <article class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Buka 24 Jam</span>
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-secondary-container text-on-secondary-container">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+            </span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">4</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">13.3%</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Middle Analytics Row: Category Distribution + Area Breakdown -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Category Distribution -->
+        <article class="lg:col-span-7 rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+                Kategori Kafe
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Proporsi 30 kafe berdasarkan 5 kategori utama.
+              </p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0">
+              5 Kategori
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Outdoor</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">10 kafe (33%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container-low overflow-hidden">
+                <div class="h-full rounded-full bg-primary w-1/3"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Co-Working</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">7 kafe (23%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container-low overflow-hidden">
+                <div class="h-full rounded-full bg-primary-container w-1/4"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Instagramable</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">5 kafe (17%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container-low overflow-hidden">
+                <div class="h-full rounded-full bg-primary w-1/6"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Tenang</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4 kafe (13%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container-low overflow-hidden">
+                <div class="h-full rounded-full bg-primary-container w-1/8"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">24 Jam</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4 kafe (13%)</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-container-low overflow-hidden">
+                <div class="h-full rounded-full bg-secondary w-1/8"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Area Breakdown -->
+        <article class="lg:col-span-5 rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Sebaran Kecamatan
+            </h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">
+              DIY
+            </span>
+          </div>
+
+          <ul class="flex flex-col divide-y divide-outline-variant/60">
+            <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Depok, Sleman</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">9 kafe</span>
+            </li>
+            <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Ngaglik, Sleman</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">6 kafe</span>
+            </li>
+            <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Gondokusuman</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">5 kafe</span>
+            </li>
+            <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Mergangsan</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4 kafe</span>
+            </li>
+            <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Mantrijeron</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3 kafe</span>
+            </li>
+            <li class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Mlati &amp; Lainnya</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3 kafe</span>
+            </li>
+          </ul>
+        </article>
+
+      </section>
+
+      <!-- Recent Listings Section -->
+      <section aria-label="Listing terbaru" class="rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col">
+        <div class="p-gutter-lg border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">
+              Kafe Terbaru Ditambahkan
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Listing terakhir yang masuk dari file seed SQLite.
+            </p>
+          </div>
+          <a href="../admin/AdminPanel.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm">
+            Lihat semua tabel
+          </a>
+        </div>
+
+        <div class="divide-y divide-outline-variant/70">
+          <div class="p-gutter-md md:px-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md hover:bg-surface-container-low/50 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCoko2yG_uIszCJpU4OdFkthaXZ_1Rqu07XUd7gj9Ou2gwjOI7TMmKslb1TKcQ-M4IbLbkCbqc7JnYQXUQSZJZoM6FTDY1kH7o28qHLJtQQqDANEeQqblh8dP3WCodJ2zzLcDc49deXIYP4Glc--LFaujxfmHd_9sjJZR8VSBdZIiaLmgkYxTDw0Ghni-bXHJdUoBAANKQzujcg-b_iZBHjkKNF_v99-V1-z2rImTEKirpcPrKtisoDIg" alt="Kopi Nalar Seturan" class="w-12 h-12 rounded-md object-cover border border-outline-variant shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kopi Nalar Seturan</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Depok, Sleman • 14 Des 2026</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span data-component-id="badge-category" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-primary font-label text-label-md border border-outline-variant">
+                <span data-design-text-token="label-md">Outdoor</span>
+              </span>
+              <a href="../kafe-detail/DetailKafe.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">Detail</a>
+            </div>
+          </div>
+
+          <div class="p-gutter-md md:px-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md hover:bg-surface-container-low/50 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBI8nQl4DK3PD8j9sb3SHyBZePJAb3p4ahv5V42CjlkPQVhcMBkVntHNEE9sg3T2nMp89XFVy2VEGpiDTYn1d6tZ4ail_KUjM_9wHBb85WGA7nwb3bceKc9Z7Z7T0xsACQVw0PyLIhetsx3tqvD95d3fB7apHytBDj6MhndBhFIHNgS1k6J5WsfLD5Ehnmr2uxtX2tkonv4xPOW8nbR0mkYfTvkMCEcyfZYCS7gV_IGxceBiATOmS0f" alt="Paw &amp; Pour Prawirotaman" class="w-12 h-12 rounded-md object-cover border border-outline-variant shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Paw &amp; Pour Prawirotaman</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Mergangsan • 13 Des 2026</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span data-component-id="badge-category" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest text-primary font-label text-label-md border border-outline-variant">
+                <span data-design-text-token="label-md">Co-Working</span>
+              </span>
+              <a href="../kafe-detail/DetailKafe.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">Detail</a>
+            </div>
+          </div>
+
+          <div class="p-gutter-md md:px-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md hover:bg-surface-container-low/50 transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1vdPtdBNeNkhkrCCvjJVr-i99lDeElwZ-ZIfMJRt3uymauxovvo0hD8yyWf6yTaAZ1oQgT_2r2rMwyX4zXzVth3GtbZGB5Vf6FWrFIRlMa8dN9NLsJpcQ86BtW9jWGZDPw8bgBDberLHjudd2_1FT39dQ403qAjbBwVKTYf7KgdHecjmcchAAn4bPy9MdzSc4HOYerquDLPyyGfo9vqQ8kGooo23kcSh54U86qBBWBNxKbadWrdSNO-1q0g" alt="Teras Merapi 24" class="w-12 h-12 rounded-md object-cover border border-outline-variant shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Teras Merapi 24</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Ngaglik, Sleman • 12 Des 2026</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md border border-outline-variant/40">
+                <span data-design-text-token="label-md">24 Jam</span>
+              </span>
+              <a href="../kafe-detail/DetailKafe.html" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">Detail</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest mt-auto">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-surface-variant">
+        <p data-design-text-token="body-md" class="font-body text-body-md">
+          JogjaPaws — Dashboard Admin Direktori Kafe Yogyakarta
+        </p>
+        <p data-design-text-token="label-md" class="font-label text-label-md">
+          Data tersimpan lokal di SQLite
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
