@@ -36,7 +36,9 @@
 
                         @auth
                             <a href="{{ route('dashboard') }}" class="px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">Dashboard</a>
-                            <a href="{{ route('admin.index') }}" class="px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">Admin Panel</a>
+                            @if(auth()->user()->isAdmin())
+                                <a href="{{ route('admin.index') }}" class="px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">Admin Panel</a>
+                            @endif
                         @else
                             <a href="{{ route('login') }}" class="px-3 py-2 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">Masuk</a>
                             <a href="{{ route('register') }}" class="px-4 py-2 rounded-md bg-primary text-on-primary font-semibold hover:bg-primary-container transition-colors">Daftar</a>

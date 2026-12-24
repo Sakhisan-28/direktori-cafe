@@ -43,7 +43,7 @@ Route::get('/dashboard', function () {
     ]);
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminKafeController::class, 'index'])->name('index');
     Route::get('/create', [AdminKafeController::class, 'create'])->name('create');
     Route::post('/', [AdminKafeController::class, 'store'])->name('store');
