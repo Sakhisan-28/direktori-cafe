@@ -1,16 +1,48 @@
 <?php
 
 use App\Http\Controllers\AdminKafeController;
+use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\KafeController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Kafe;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [KafeController::class, 'index']);
 Route::get('/kafe/{id}', [KafeController::class, 'show']);
 
-Route::get('/dashboard', function () {
+Route::get('/dashboard', function (Request $request) {
+    if (! $request->user()->isAdmin()) {
+        $user = $request->user();
+
+        $favorites = $user->favorites()
+            ->when($request->filled('q'), function ($query) use ($request) {
+                $query->where(function ($query) use ($request) {
+                    $query->where('name', 'like', '%'.$request->q.'%')
+                        ->orWhere('area', 'like', '%'.$request->q.'%')
+                        ->orWhere('description', 'like', '%'.$request->q.'%');
+                });
+            })
+            ->when($request->filled('category'), function ($query) use ($request) {
+                $query->where('category', $request->category);
+            })
+            ->orderByPivot('created_at', 'desc')
+            ->paginate(6);
+
+        $categories = $user->favorites()
+            ->whereNotNull('category')
+            ->distinct()
+            ->orderBy('category')
+            ->pluck('category');
+
+        return view('dashboard.user', [
+            'favorites' => $favorites,
+            'categories' => $categories,
+            'totalFavorit' => $user->favorites()->count(),
+        ]);
+    }
+
     $kafePerKategori = Kafe::query()
         ->whereNotNull('category')
         ->select('category')
@@ -53,6 +85,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 });
 
 Route::middleware('auth')->group(function () {
+    Route::post('/kafe/{kafe}/favorite', [FavoriteController::class, 'toggle'])->name('kafe.favorite');
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

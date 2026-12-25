@@ -20,4 +20,15 @@ class Kafe extends Model
         'image_url',
         'map_url',
     ];
+
+    public function favoritedBy()
+    {
+        return $this->belongsToMany(User::class, 'favorites')->withTimestamps();
+    }
+
+    public function isFavoritedBy(?User $user): bool
+    {
+        return $user !== null
+            && $this->favoritedBy()->whereKey($user->getKey())->exists();
+    }
 }

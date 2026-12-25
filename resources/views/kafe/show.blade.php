@@ -10,17 +10,30 @@
         'Premium' => 'bg-secondary text-on-secondary',
         default => 'bg-surface-container text-on-surface border border-outline-variant',
     };
+    $isFavorited = auth()->check() && $kafe->isFavoritedBy(auth()->user());
 @endphp
 
 <div class="max-w-[1200px] mx-auto px-4 md:px-6 py-6 md:py-10 flex flex-col gap-6">
 
-    <!-- Back Link -->
-    <div>
+    <!-- Back Link + Favorite -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
         <a href="{{ url('/') }}"
            class="inline-flex items-center justify-center gap-2 min-h-10 px-4 py-2 rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant text-sm font-semibold hover:bg-surface-container-low transition-colors">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
             Kembali ke Daftar
         </a>
+
+        @auth
+            <form action="{{ route('kafe.favorite', $kafe) }}" method="POST">
+                @csrf
+                <button type="submit"
+                        aria-pressed="{{ $isFavorited ? 'true' : 'false' }}"
+                        class="inline-flex items-center justify-center gap-2 min-h-10 px-4 py-2 rounded-md text-sm font-semibold border transition-colors {{ $isFavorited ? 'bg-secondary-container text-secondary border-secondary/30 hover:bg-secondary-container/70' : 'bg-surface-container-lowest text-on-surface border-outline-variant hover:bg-surface-container-low hover:text-primary' }}">
+                    <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' {{ $isFavorited ? 1 : 0 }};" aria-hidden="true">bookmark</span>
+                    {{ $isFavorited ? 'Tersimpan di Favorit' : 'Simpan ke Favorit' }}
+                </button>
+            </form>
+        @endauth
     </div>
 
     <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

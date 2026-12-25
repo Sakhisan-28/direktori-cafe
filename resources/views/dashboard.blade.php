@@ -1,10 +1,19 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-col gap-1">
-            <h1 class="font-display text-2xl md:text-3xl font-bold text-on-surface">Dashboard Admin</h1>
-            <p class="text-sm text-on-surface-variant">Ringkasan direktori kafe pet-friendly di Yogyakarta.</p>
-        </div>
+        @if(auth()->user()->isAdmin())
+            <div class="flex flex-col gap-1">
+                <h1 class="font-display text-2xl md:text-3xl font-bold text-on-surface">Dashboard Admin</h1>
+                <p class="text-sm text-on-surface-variant">Ringkasan direktori kafe pet-friendly di Yogyakarta.</p>
+            </div>
+        @else
+            <div class="flex flex-col gap-1">
+                <h1 class="font-display text-2xl md:text-3xl font-bold text-on-surface">Dashboard Pengguna</h1>
+                <p class="text-sm text-on-surface-variant">Halo, {{ auth()->user()->name }}! Temukan kafe pet-friendly favoritmu di Yogyakarta.</p>
+            </div>
+        @endif
     </x-slot>
+
+    @if(auth()->user()->isAdmin())
 
     @php
         $totalKategori = array_sum($kategoriChart['data'] ?? []);
@@ -236,5 +245,38 @@
                 }
             });
         </script>
+    @endif
+
+    @else
+
+        <div class="max-w-[1200px] mx-auto px-4 md:px-6 py-8">
+            <section class="rounded-lg bg-surface-container-lowest border border-outline-variant p-6 md:p-10 flex flex-col gap-6">
+                <div class="flex items-start gap-4">
+                    <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-variant text-primary shrink-0">
+                        <span class="material-symbols-outlined text-[26px]" aria-hidden="true">waving_hand</span>
+                    </span>
+                    <div class="flex flex-col gap-1">
+                        <h2 class="font-display text-xl md:text-2xl font-semibold text-on-surface">Halo, {{ auth()->user()->name }}!</h2>
+                        <p class="text-sm md:text-base text-on-surface-variant text-pretty">
+                            Selamat datang di JogjaPaws. Temukan kafe ramah anabul untuk nongkrong santai bersama hewan peliharaanmu.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-5 border-t border-outline-variant">
+                    <a href="{{ url('/') }}"
+                       class="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded-md bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container transition-colors">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+                        Jelajahi Kafe
+                    </a>
+                    <a href="{{ route('profile.edit') }}"
+                       class="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded-md bg-surface-container-lowest text-on-surface text-sm font-semibold border border-outline-variant hover:bg-surface-container-low transition-colors">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+                        Edit Profil
+                    </a>
+                </div>
+            </section>
+        </div>
+
     @endif
 </x-app-layout>

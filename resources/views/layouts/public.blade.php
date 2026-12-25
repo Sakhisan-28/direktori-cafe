@@ -47,6 +47,15 @@
                 </div>
             </header>
 
+            @if(session('status'))
+                <div class="max-w-[1200px] w-full mx-auto px-4 md:px-6 pt-4">
+                    <div class="flex items-start gap-2 p-4 rounded-md bg-surface-variant text-primary border border-outline-variant text-sm font-medium" role="status">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+                        <span>{{ session('status') }}</span>
+                    </div>
+                </div>
+            @endif
+
             <main class="flex-1">
                 @yield('content')
             </main>
