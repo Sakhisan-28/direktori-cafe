@@ -46,11 +46,16 @@
         </section>
 
         <!-- Aksi Cepat -->
-        <section aria-label="Aksi cepat" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <section aria-label="Aksi cepat" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <a href="{{ route('admin.index') }}"
                class="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded-md bg-primary text-on-primary text-sm font-semibold hover:bg-primary-container transition-colors">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
                 Kelola Data Kafe
+            </a>
+            <a href="{{ route('admin.users.index') }}"
+               class="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded-md bg-surface-container-lowest text-on-surface text-sm font-semibold border border-outline-variant hover:bg-surface-container-low transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+                Lihat Daftar Pengguna
             </a>
             <a href="{{ url('/') }}"
                class="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded-md bg-surface-container-lowest text-on-surface text-sm font-semibold border border-outline-variant hover:bg-surface-container-low transition-colors">

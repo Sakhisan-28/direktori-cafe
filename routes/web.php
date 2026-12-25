@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminKafeController;
+use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\KafeController;
 use App\Http\Controllers\ProfileController;
@@ -77,6 +78,7 @@ Route::get('/dashboard', function (Request $request) {
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminKafeController::class, 'index'])->name('index');
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
     Route::get('/create', [AdminKafeController::class, 'create'])->name('create');
     Route::post('/', [AdminKafeController::class, 'store'])->name('store');
     Route::get('/{kafe}/edit', [AdminKafeController::class, 'edit'])->name('edit');

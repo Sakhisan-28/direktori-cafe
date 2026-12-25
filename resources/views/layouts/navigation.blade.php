@@ -99,7 +99,9 @@
         <div class="pt-4 pb-1 border-t border-outline-variant">
             <div class="px-4">
                 <div class="font-medium text-base text-on-surface">{{ Auth::user()->name }}</div>
-                <div class="font-medium text-sm text-on-surface-variant">{{ Auth::user()->email }}</div>
+                @if(! request()->routeIs('admin.users.*'))
+                    <div class="font-medium text-sm text-on-surface-variant">{{ Auth::user()->email }}</div>
+                @endif
             </div>
 
             <div class="mt-3 space-y-1">
