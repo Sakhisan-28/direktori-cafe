@@ -17,23 +17,29 @@ Route::get('/dashboard', function (Request $request) {
     if (! $request->user()->isAdmin()) {
         $user = $request->user();
 
-        $favorites = $user->favorites()
-            ->when($request->filled('q'), function ($query) use ($request) {
-                $query->where(function ($query) use ($request) {
-                    $query->where('name', 'like', '%'.$request->q.'%')
-                        ->orWhere('area', 'like', '%'.$request->q.'%')
-                        ->orWhere('description', 'like', '%'.$request->q.'%');
-                });
-            })
-            ->when($request->filled('category'), function ($query) use ($request) {
-                $query->where('category', $request->category);
-            })
-            ->orderByPivot('created_at', 'desc')
-            ->paginate(6);
+        $query = $user->favorites();
 
-        $categories = $user->favorites()
-            ->whereNotNull('category')
+        if ($request->filled('q')) {
+            $query->where(function ($sub) use ($request) {
+                $sub->where('kafes.name', 'like', '%'.$request->q.'%')
+                    ->orWhere('kafes.area', 'like', '%'.$request->q.'%')
+                    ->orWhere('kafes.description', 'like', '%'.$request->q.'%');
+            });
+        }
+
+        if ($request->filled('category')) {
+            $query->where('kafes.category', $request->category);
+        }
+
+        $favorites = $query
+            ->orderByPivot('created_at', 'desc')
+            ->paginate(8)
+            ->appends($request->query());
+
+        $categories = Kafe::query()
+            ->select('category')
             ->distinct()
+            ->whereNotNull('category')
             ->orderBy('category')
             ->pluck('category');
 

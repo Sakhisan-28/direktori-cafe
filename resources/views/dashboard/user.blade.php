@@ -57,11 +57,11 @@
 
                     <div class="md:col-span-3 flex flex-col gap-1.5">
                         <label for="favorite-category" class="text-xs font-semibold text-on-surface-variant">Kategori</label>
-                        <select id="favorite-category" name="category"
+                        <select id="favorite-category" name="category" onchange="this.form.submit()"
                                 class="w-full min-h-12 px-3 py-2 rounded-md bg-surface-container-lowest text-on-surface text-sm border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors">
-                            <option value="">Semua Kategori</option>
-                            @foreach($categories as $category)
-                                <option value="{{ $category }}" @selected(request('category') === $category)>{{ $category }}</option>
+                            <option value="">Semua</option>
+                            @foreach($categories as $cat)
+                                <option value="{{ $cat }}" {{ request('category') === $cat ? 'selected' : '' }}>{{ $cat }}</option>
                             @endforeach
                         </select>
                     </div>
