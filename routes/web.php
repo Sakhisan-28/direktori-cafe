@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminKafeController;
 use App\Http\Controllers\AdminUserController;
+use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\KafeController;
 use App\Http\Controllers\ProfileController;
@@ -12,6 +13,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [KafeController::class, 'index']);
 Route::get('/kafe/{id}', [KafeController::class, 'show']);
+
+Route::get('/auth/google', [GoogleController::class, 'redirect'])->name('auth.google');
+Route::get('/auth/google/callback', [GoogleController::class, 'callback']);
 
 Route::get('/dashboard', function (Request $request) {
     if (! $request->user()->isAdmin()) {
