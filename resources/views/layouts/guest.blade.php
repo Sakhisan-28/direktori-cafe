@@ -12,7 +12,8 @@
         <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Sora:wght@400;500;600&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
 
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <link rel="stylesheet" href="{{ asset('build/assets/app-CvCD6MDs.css') }}">
+        <script src="{{ asset('build/assets/app-Dp5cAQqk.js') }}" defer></script>
     </head>
     <body class="font-sans antialiased">
         <div class="min-h-screen flex flex-col justify-between px-4 md:px-6 py-6 md:py-8">

@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        <link rel="stylesheet" href="{{ asset('build/assets/app-DcPM4Kdv.css') }}">
+        <link rel="stylesheet" href="{{ asset('build/assets/app-CvCD6MDs.css') }}">
 
         <title>@yield('title', config('app.name', 'Laravel'))</title>
 
